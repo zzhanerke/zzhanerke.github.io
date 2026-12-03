@@ -52,6 +52,7 @@ window.SITE = {
     platform:  { ru: "Платформа", en: "Platform" },
     status:    { ru: "Статус", en: "Status" },
     resume:    { ru: "Резюме", en: "Resume" },
+    writeMe:   { ru: "Напишите мне", en: "Message me" },
     copy:      { ru: "Скопировать", en: "Copy" },
     copied:    { ru: "Скопировано", en: "Copied" },
     contacts:  { ru: "Контакты", en: "Contacts" },

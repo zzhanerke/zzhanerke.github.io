@@ -236,6 +236,7 @@
   .dock.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
   .dock .icons { margin-top: 0; box-shadow: 0 12px 32px rgba(0, 0, 0, .55); }
   .dock .icon-btn .tip { top: auto; bottom: calc(100% + 10px); }
+  .dock .icon-cta { width: auto; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 11px; font-size: 14px; font-weight: 500; color: var(--fg); white-space: nowrap; }
   body.lb-open .dock { opacity: 0; pointer-events: none; }
   @media (prefers-reduced-motion: reduce) { .dock { transition: opacity .2s ease; transform: translate(-50%, 0); } }
   footer { border-top: 1px solid var(--line); color: var(--faint); font-size: 13px; padding-block: 24px 104px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -272,7 +273,7 @@
   <div class="dock" id="dock" inert></div>
 </div>
 
-<script src="content.js?v=1796287283"></script>
+<script src="content.js?v=1796287416"></script>
 <script>
 (function () {
   var S = window.SITE;
@@ -337,7 +338,17 @@
       iconsRow('copy-mail-icon') + '</section>';
   }
 
-  /* Resume, LinkedIn, Telegram and e-mail buttons: in the intro and in the floating bottom dock */
+  /* Bottom dock: Telegram call to action first, then LinkedIn, e-mail and resume */
+  function dockRow() {
+    return '<div class="icons">' +
+      '<a class="icon-btn icon-cta" href="' + esc(S.telegram) + '" target="_blank" rel="noopener">' + ICON.tg + '<span>' + esc(t(S.ui.writeMe)) + '</span></a>' +
+      '<a class="icon-btn" href="' + esc(S.linkedin) + '" target="_blank" rel="noopener" aria-label="LinkedIn">' + ICON.li + '<span class="tip">LinkedIn</span></a>' +
+      '<button class="icon-btn" type="button" id="dock-mail" aria-label="' + esc(S.email) + '">' + ICON.mail + '<span class="tip">' + esc(S.email) + '</span></button>' +
+      '<a class="icon-btn" href="' + esc(t(S.resume)) + '" target="_blank" rel="noopener" aria-label="' + esc(t(S.ui.resume)) + '">' + ICON.doc + '<span class="tip">' + esc(t(S.ui.resume)) + '</span></a>' +
+      '</div>';
+  }
+
+  /* Resume, LinkedIn, Telegram and e-mail buttons in the intro */
   function iconsRow(mailId) {
     return '<div class="icons">' +
       '<a class="icon-btn" href="' + esc(t(S.resume)) + '" target="_blank" rel="noopener" aria-label="' + esc(t(S.ui.resume)) + '">' + ICON.doc + '<span class="tip">' + esc(t(S.ui.resume)) + '</span></a>' +
@@ -448,7 +459,7 @@
     $('footer').innerHTML = '<span>© ' + new Date().getFullYear() + ' ' + esc(t(S.name)) + '</span><span>' + esc(t(S.ui.footer)) + '</span>';
 
     var b1 = $('copy-mail-icon'); if (b1) b1.addEventListener('click', function () { copyMail(b1, b1.querySelector('.tip')); });
-    $('dock').innerHTML = iconsRow('dock-mail');
+    $('dock').innerHTML = dockRow();
     var b3 = $('dock-mail'); b3.addEventListener('click', function () { copyMail(b3, b3.querySelector('.tip')); });
     var b2 = $('copy-mail'); if (b2) b2.addEventListener('click', function () { copyMail(b2, b2); });
 
