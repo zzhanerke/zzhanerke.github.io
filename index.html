@@ -175,6 +175,17 @@
   .media-wide { padding: 14px 14px 16px; border-radius: 20px; margin-top: 14px; gap: 10px; }
   .media-wide img { width: 100%; border-radius: 12px; box-shadow: none; background: none; }
   .media-wide figcaption { font-size: 13px; }
+  .media a { cursor: zoom-in; display: block; }
+  /* Full-size image viewer with a clearly visible close button */
+  .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(8, 8, 9, .97); display: grid; place-items: center; overflow: auto;
+    padding: calc(env(safe-area-inset-top, 0px) + 72px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 24px) max(16px, env(safe-area-inset-left, 0px)); }
+  .lightbox img { max-width: min(100%, 1840px); max-height: calc(100vh - 110px); width: auto; height: auto; border-radius: 12px; cursor: zoom-out; }
+  .lb-close { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 16px); right: calc(env(safe-area-inset-right, 0px) + 16px); z-index: 51;
+    width: 44px; height: 44px; border-radius: 50%; border: 0; background: #ffffff; color: #111113; display: grid; place-items: center; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .45); transition: transform .15s; }
+  .lb-close:hover { transform: scale(1.06); }
+  .lb-close svg { width: 20px; height: 20px; }
+  body.lb-open { overflow: hidden; }
   .media-plain { padding: 0; }
   .media-plain img { border-radius: 16px; }
   .gallery { display: grid; gap: 16px; padding-bottom: 56px; }
@@ -251,7 +262,7 @@
   <footer id="footer"></footer>
 </div>
 
-<script src="content.js?v=1796286802"></script>
+<script src="content.js?v=1796287003"></script>
 <script>
 (function () {
   var S = window.SITE;
@@ -533,7 +544,30 @@
       var y = window.scrollY; render(); window.scrollTo(0, y);
     });
   });
-  window.addEventListener('hashchange', render);
+  /* Lightbox: open case images on top of the page, close with ×, Esc or a click outside */
+  var lb = document.createElement('div');
+  lb.className = 'lightbox'; lb.hidden = true; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
+  lb.innerHTML = '<button type="button" class="lb-close" id="lb-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img id="lb-img" alt="">';
+  document.body.appendChild(lb);
+  var lbReturn = null;
+  function openLb(src, alt, from) {
+    $('lb-img').src = src; $('lb-img').alt = alt || '';
+    $('lb-close').setAttribute('aria-label', lang === 'en' ? 'Close' : 'Закрыть');
+    lb.hidden = false; document.body.classList.add('lb-open'); lbReturn = from; $('lb-close').focus();
+  }
+  function closeLb() {
+    if (lb.hidden) return;
+    lb.hidden = true; document.body.classList.remove('lb-open'); $('lb-img').removeAttribute('src');
+    if (lbReturn) lbReturn.focus();
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('figure.media a');
+    if (a) { e.preventDefault(); var im = a.querySelector('img'); openLb(a.getAttribute('href'), im ? im.alt : '', a); }
+  });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.closest('.lb-close') || e.target.id === 'lb-img') closeLb(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+
+  window.addEventListener('hashchange', function () { closeLb(); render(); });
   render();
 })();
 </script>
