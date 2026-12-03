@@ -195,7 +195,8 @@
   }
 
   /* ---------- About ---------- */
-  .about { padding-block: 40px 80px; display: grid; gap: 44px; max-width: 720px; margin: 0 auto; }
+  .about { padding-block: 0 80px; display: grid; gap: 44px; max-width: 720px; margin: 0 auto; }
+  .intro.intro-about { padding-bottom: 0; }
   .about-lead { font-size: 19px; line-height: 1.55; margin: 0; text-wrap: pretty; }
   .about h2 { margin: 0 0 14px; font-size: 13px; color: var(--faint); letter-spacing: .06em; text-transform: uppercase; font-weight: 500; }
   .exp { display: grid; }
@@ -245,7 +246,7 @@
   <footer id="footer"></footer>
 </div>
 
-<script src="content.js?v=1796284355"></script>
+<script src="content.js?v=1796284513"></script>
 <script>
 (function () {
   var S = window.SITE;
@@ -371,7 +372,7 @@
     var exp = a.experience.map(function (e) {
       return '<div class="exp-row"><div><b>' + esc(t(e.company)) + '</b><br><span>' + esc(t(e.role)) + '</span></div><time>' + esc(t(e.period)) + '</time></div>';
     }).join('');
-    return '<section class="about">' + intro().replace('class="intro"', 'class="intro" style="padding-block:24px 0"') +
+    return '<section class="about">' + intro().replace('class="intro"', 'class="intro intro-about"') +
       '<p class="about-lead">' + esc(t(a.text)) + '</p>' +
       '<div><h2>' + esc(t(a.experienceTitle)) + '</h2><div class="exp">' + exp + '</div></div>' +
       '<div><h2>' + esc(t(a.skillsTitle)) + '</h2><div class="chips">' + t(a.skills).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div></div>' +
