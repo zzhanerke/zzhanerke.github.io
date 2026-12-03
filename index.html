@@ -175,6 +175,8 @@
   .media-wide { padding: 14px 14px 16px; border-radius: 20px; margin-top: 14px; gap: 10px; }
   .media-wide img { width: 100%; border-radius: 12px; box-shadow: none; background: none; }
   .media-wide figcaption { font-size: 13px; }
+  .media-plain { padding: 0; }
+  .media-plain img { border-radius: 16px; }
   .gallery { display: grid; gap: 16px; padding-bottom: 56px; }
   .gallery img { width: 100%; border-radius: 20px; background: var(--surface); }
   .next { border-top: 1px solid var(--line); padding-block: 32px 80px; }
@@ -249,7 +251,7 @@
   <footer id="footer"></footer>
 </div>
 
-<script src="content.js?v=1796286352"></script>
+<script src="content.js?v=1796286670"></script>
 <script>
 (function () {
   var S = window.SITE;
@@ -330,8 +332,9 @@
 
   /* A screen recording (phone frame) or a wide image of UI pieces on a light panel */
   function figure(m) {
-    var cls = 'media' + (m.wide ? ' media-wide' : '');
-    var bg = m.bg || (m.wide ? '#f3f3f5' : 'var(--surface)'), fg = m.fg || (m.wide ? '#3a3a40' : 'var(--fg)');
+    var cls = 'media' + (m.wide ? ' media-wide' : '') + (m.plain ? ' media-plain' : '');
+    var bg = m.plain ? 'transparent' : (m.bg || (m.wide ? '#f3f3f5' : 'var(--surface)'));
+    var fg = m.plain ? 'var(--muted)' : (m.fg || (m.wide ? '#3a3a40' : 'var(--fg)'));
     return '<figure class="' + cls + '" style="background:' + esc(bg) + ';color:' + esc(fg) + '">' +
       (m.video
         ? '<video src="' + esc(m.video) + '"' + (m.poster ? ' poster="' + esc(m.poster) + '"' : '') + ' muted loop playsinline preload="metadata"' + (reduceMotion ? ' controls' : ' autoplay') + '></video>'
