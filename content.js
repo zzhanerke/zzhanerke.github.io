@@ -304,7 +304,8 @@ window.SITE = {
             { tag: "", h: { ru: "Заявка и отклики", en: "Requests and responses" }, p: { ru: "Создание и управление заявкой, отклики и анкеты специалистов с рейтингом и ценой.", en: "Creating and managing requests, specialist responses and profiles with rating and price." } },
             { tag: "", h: { ru: "Оплата и оценка", en: "Payment and rating" }, p: { ru: "Оплата внутри супераппа и оценка исполнителя.", en: "Paying inside the super app and rating the specialist." } },
             { tag: "", h: { ru: "Калькулятор, сторис, лояльность", en: "Calculator, stories, loyalty" }, p: { ru: "Расчёт стоимости услуги, сторис и программа лояльности.", en: "A service cost calculator, stories and a loyalty program." } },
-            { tag: "", h: { ru: "Новые UI-виджеты", en: "New UI widgets" }, p: { ru: "Спроектировала новые UI-виджеты для мини-приложения в стиле Freedom SuperApp.", en: "I designed new UI widgets for the mini app in the Freedom SuperApp style." } }
+            { tag: "", h: { ru: "Новые UI-виджеты", en: "New UI widgets" }, p: { ru: "Карточки заявок со статусами, блок гарантий, выбор тарифа уборки, карточки специалистов с бейджами «ТОП», «Кешбэк до 19%» и «Верифицированный», профиль специалиста и новичка, оценка в шторке, статусы заказа и отзывы с фото.", en: "Request cards with statuses, a guarantees block, cleaning plan selection, specialist cards with “Top”, “Up to 19% cashback” and “Verified” badges, specialist and newcomer profiles, rating in a bottom sheet, order statuses and reviews with photos." },
+              media: [ { image: "media/miniapp-widgets.png", wide: true, caption: { ru: "Новые виджеты мини-приложения", en: "New mini app widgets" } } ] }
           ]
         },
         {
@@ -384,7 +385,8 @@ window.SITE = {
             { tag: "", h: { ru: "Управление записью", en: "Managing a booking" }, p: { ru: "Статусы, перенос и отмена, в том числе со стороны клиники.", en: "Statuses, rescheduling and cancellation, including by the clinic." } },
             { tag: "", h: { ru: "Отзывы, избранное, семья", en: "Reviews, favorites, family" }, p: { ru: "Отзывы и рейтинги, избранные врачи и семейный профиль.", en: "Reviews and ratings, favorite doctors and a family profile." } },
             { tag: "", h: { ru: "Пограничные случаи", en: "Edge cases" }, p: { ru: "Нет доступа к геопозиции, маршрут до клиники, запись дальше чем на 2 недели, поддержка.", en: "No location access, directions to the clinic, booking more than 2 weeks ahead, support." } },
-            { tag: "", h: { ru: "Новые UI-виджеты", en: "New UI widgets" }, p: { ru: "Спроектировала новые UI-виджеты для сервиса и проработала их варианты.", en: "I designed new UI widgets for the service and worked through their variations." } }
+            { tag: "", h: { ru: "Новые UI-виджеты", en: "New UI widgets" }, p: { ru: "Выбор врача в карусели, отзывы, карточка медцентра с маршрутом и звонком, метки клиник на карте, карточка врача с ценой, кешбэком и слотами, статусы записи — от «Ожидает подтверждения» до «Приём завершён».", en: "Doctor picker carousel, reviews, a clinic card with directions and call buttons, clinic pins on the map, a doctor card with price, cashback and slots, and booking statuses from “Awaiting confirmation” to “Visit completed”." },
+              media: [ { image: "media/idoctor-widgets.png", wide: true, caption: { ru: "Новые виджеты IDoctor", en: "New IDoctor widgets" } } ] }
           ]
         },
         {

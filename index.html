@@ -172,6 +172,9 @@
   .media { margin: 24px 0 0; border-radius: 24px; padding: 36px 16px 22px; display: grid; justify-items: center; gap: 16px; }
   .media video, .media img { width: min(300px, 100%); border-radius: 30px; display: block; box-shadow: 0 24px 48px -12px rgba(0, 0, 0, .35); background: #fff; }
   .media figcaption { font-size: 14px; line-height: 1.45; text-align: center; max-width: 44ch; opacity: .85; }
+  .media-wide { padding: 14px 14px 16px; border-radius: 20px; margin-top: 14px; gap: 10px; }
+  .media-wide img { width: 100%; border-radius: 12px; box-shadow: none; background: none; }
+  .media-wide figcaption { font-size: 13px; }
   .gallery { display: grid; gap: 16px; padding-bottom: 56px; }
   .gallery img { width: 100%; border-radius: 20px; background: var(--surface); }
   .next { border-top: 1px solid var(--line); padding-block: 32px 80px; }
@@ -246,7 +249,7 @@
   <footer id="footer"></footer>
 </div>
 
-<script src="content.js?v=1796284776"></script>
+<script src="content.js?v=1796286352"></script>
 <script>
 (function () {
   var S = window.SITE;
@@ -325,6 +328,17 @@
       (more ? '<section><h2 class="label">' + esc(t(S.ui.more)) + '</h2><div class="more">' + more + '</div></section>' : '');
   }
 
+  /* A screen recording (phone frame) or a wide image of UI pieces on a light panel */
+  function figure(m) {
+    var cls = 'media' + (m.wide ? ' media-wide' : '');
+    var bg = m.bg || (m.wide ? '#f3f3f5' : 'var(--surface)'), fg = m.fg || (m.wide ? '#3a3a40' : 'var(--fg)');
+    return '<figure class="' + cls + '" style="background:' + esc(bg) + ';color:' + esc(fg) + '">' +
+      (m.video
+        ? '<video src="' + esc(m.video) + '"' + (m.poster ? ' poster="' + esc(m.poster) + '"' : '') + ' muted loop playsinline preload="metadata"' + (reduceMotion ? ' controls' : ' autoplay') + '></video>'
+        : '<a href="' + esc(m.image) + '" target="_blank" rel="noopener" title="' + esc(lang === 'en' ? 'Open full size' : 'Открыть в полном размере') + '"><img src="' + esc(m.image) + '" alt="' + esc(t(m.caption)) + '" loading="lazy"></a>') +
+      (m.caption ? '<figcaption>' + esc(t(m.caption)) + '</figcaption>' : '') + '</figure>';
+  }
+
   function viewCase(c) {
     var i = S.cases.indexOf(c), nx = S.cases[(i + 1) % S.cases.length];
     var facts = [[S.ui.role, t(c.role)], [S.ui.company, c.company], [S.ui.period, t(c.period)], [S.ui.platform, t(c.platform)], [S.ui.status, t(c.status)]]
@@ -344,16 +358,9 @@
           (hp.check ? '<dt>' + esc(t(S.ui.check)) + '</dt><dd>' + esc(t(hp.check)) + '</dd>' : '') + '</dl></div>';
       }).join('') + '</div>';
       if (s.items) inner += '<div class="items">' + s.items.map(function (it) {
-        return '<div class="item"><div class="item-head"><b>' + esc(t(it.h)) + '</b>' + (it.tag ? '<span class="tag">' + esc(it.tag) + '</span>' : '') + '</div><span>' + esc(t(it.p)) + '</span></div>';
+        return '<div class="item"><div class="item-head"><b>' + esc(t(it.h)) + '</b>' + (it.tag ? '<span class="tag">' + esc(it.tag) + '</span>' : '') + '</div><span>' + esc(t(it.p)) + '</span>' + (it.media ? it.media.map(figure).join('') : '') + '</div>';
       }).join('') + '</div>';
-      if (s.media) inner += s.media.map(function (m) {
-        var motion = !reduceMotion;
-        return '<figure class="media" style="background:' + esc(m.bg || 'var(--surface)') + ';color:' + esc(m.fg || 'var(--fg)') + '">' +
-          (m.video
-            ? '<video src="' + esc(m.video) + '"' + (m.poster ? ' poster="' + esc(m.poster) + '"' : '') + ' muted loop playsinline preload="metadata"' + (motion ? ' autoplay' : ' controls') + '></video>'
-            : '<img src="' + esc(m.image) + '" alt="' + esc(t(m.caption)) + '" loading="lazy">') +
-          (m.caption ? '<figcaption>' + esc(t(m.caption)) + '</figcaption>' : '') + '</figure>';
-      }).join('');
+      if (s.media) inner += s.media.map(figure).join('');
       return '<section class="chapter" id="ch-' + (i + 1) + '"><h2>' + esc(t(s.h)) + '</h2>' + inner + '</section>';
     }).join('');
     var chapters = [S.ui.overview].concat((c.sections || []).map(function (s) { return s.h; }));
