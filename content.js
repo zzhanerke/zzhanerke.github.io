@@ -5,12 +5,12 @@
    • Каждый текст записан парой  { ru: "…", en: "…" }  — меняйте текст
      внутри кавычек, сами кавычки и запятые не трогайте.
    • Чтобы добавить картинку, положите файл в папку images/ и впишите
-     путь в кавычки, например:  image: "images/naimikrut-cover.png"
+     путь в кавычки, например:  image: "images/naimikrut-cover.webp"
      Пустые кавычки ""  значит «картинки пока нет» — сайт покажет
      текстовую обложку или просто ничего не выведет.
    • У каждой обложки два файла: для RU и для EN (имя с -en на конце).
      Чтобы поменять английскую обложку, просто замените файл
-     images/<кейс>-en.png — в этом файле ничего править не нужно.
+     images/<кейс>-en.webp — в этом файле ничего править не нужно.
    • Порядок кейсов на сайте = порядок в списке cases.
    ===================================================================== */
 
@@ -71,7 +71,7 @@ window.SITE = {
       status:   { ru: "Запущено", en: "Shipped" },
       tags:     { ru: ["Геймификация", "Вовлечённость", "Amplitude"], en: ["Gamification", "Engagement", "Amplitude"] },
       cover: {
-        image: { ru: "images/naimikrut.png", en: "images/naimikrut-en.png" },
+        image: { ru: "images/naimikrut.webp", en: "images/naimikrut-en.webp" },
         bg: "#f3c54b", fg: "#1a1405",
         big:  { ru: "Крутим", en: "Spin it" },
         note: { ru: "геймификация naimi", en: "naimi gamification" }
@@ -140,7 +140,7 @@ window.SITE = {
         {
           h: { ru: "Решение", en: "Solution" },
           media: [
-            { video: "media/naimikrut-demo.mp4", poster: "media/naimikrut-demo.jpg", bg: "#f3c54b", fg: "#1a1405",
+            { video: "media/naimikrut-demo.mp4", poster: "media/naimikrut-demo.webp", bg: "#f3c54b", fg: "#1a1405",
               caption: { ru: "Путь игрока: вход с главной, монеты за ежедневный вход, задания, прокрут и выигрыш.", en: "The player journey: entry from home, daily login coins, tasks, a spin and a win." } }
           ],
           items: [
@@ -159,7 +159,7 @@ window.SITE = {
           }
         }
       ],
-      gallery: []   /* скриншоты: ["images/krut-1.png", "images/krut-2.png"] */
+      gallery: []   /* скриншоты: ["images/krut-1.webp", "images/krut-2.webp"] */
     },
 
     {
@@ -172,7 +172,7 @@ window.SITE = {
       status:   { ru: "Запущено", en: "Shipped" },
       tags:     { ru: ["Финтех", "Доверие", "Сложная логика"], en: ["Fintech", "Trust", "Complex logic"] },
       cover: {
-        image: { ru: "images/verification.png", en: "images/verification-en.png" },
+        image: { ru: "images/verification.webp", en: "images/verification-en.webp" },
         bg: "#1d3a6e", fg: "#e9efff",
         big:  { ru: "Это я", en: "It’s me" },
         note: { ru: "в 5 способах", en: "5 ways to verify" }
@@ -254,7 +254,7 @@ window.SITE = {
       status:   { ru: "Готово к разработке", en: "Ready for development" },
       tags:     { ru: ["Мини-приложение", "Суперапп", "Маркетплейс"], en: ["Mini app", "Super app", "Marketplace"] },
       cover: {
-        image: { ru: "images/miniapp.png", en: "images/miniapp-en.png" },
+        image: { ru: "images/miniapp.webp", en: "images/miniapp-en.webp" },
         bg: "#14532d", fg: "#e7f8ee",
         big:  { ru: "Внутри", en: "Inside" },
         note: { ru: "naimi в Freedom SuperApp", en: "naimi in Freedom SuperApp" }
@@ -305,7 +305,7 @@ window.SITE = {
             { tag: "", h: { ru: "Оплата и оценка", en: "Payment and rating" }, p: { ru: "Оплата внутри супераппа и оценка исполнителя.", en: "Paying inside the super app and rating the specialist." } },
             { tag: "", h: { ru: "Калькулятор, сторис, лояльность", en: "Calculator, stories, loyalty" }, p: { ru: "Расчёт стоимости услуги, сторис и программа лояльности.", en: "A service cost calculator, stories and a loyalty program." } },
             { tag: "", h: { ru: "Новые UI-виджеты", en: "New UI widgets" }, p: { ru: "Карточки заявок со статусами, блок гарантий, выбор тарифа уборки, карточки специалистов с бейджами «ТОП», «Кешбэк до 19%» и «Верифицированный», профиль специалиста и новичка, оценка в шторке, статусы заказа и отзывы с фото.", en: "Request cards with statuses, a guarantees block, cleaning plan selection, specialist cards with “Top”, “Up to 19% cashback” and “Verified” badges, specialist and newcomer profiles, rating in a bottom sheet, order statuses and reviews with photos." },
-              media: [ { image: "media/miniapp-widgets.png", wide: true, plain: true, caption: { ru: "Новые виджеты мини-приложения", en: "New mini app widgets" } } ] }
+              media: [ { image: "media/miniapp-widgets.webp", wide: true, plain: true, caption: { ru: "Новые виджеты мини-приложения", en: "New mini app widgets" } } ] }
           ]
         },
         {
@@ -336,7 +336,7 @@ window.SITE = {
       status:   { ru: "Частично запущено", en: "Partly shipped" },
       tags:     { ru: ["Healthtech", "Суперапп", "Редизайн"], en: ["Healthtech", "Super app", "Redesign"] },
       cover: {
-        image: { ru: "images/idoctor.png", en: "images/idoctor-en.png" },
+        image: { ru: "images/idoctor.webp", en: "images/idoctor-en.webp" },
         bg: "#0f6b62", fg: "#e6fbf7",
         big:  { ru: "К врачу", en: "See a doctor" },
         note: { ru: "IDoctor в Freedom SuperApp", en: "IDoctor in Freedom SuperApp" }
@@ -386,7 +386,7 @@ window.SITE = {
             { tag: "", h: { ru: "Отзывы, избранное, семья", en: "Reviews, favorites, family" }, p: { ru: "Отзывы и рейтинги, избранные врачи и семейный профиль.", en: "Reviews and ratings, favorite doctors and a family profile." } },
             { tag: "", h: { ru: "Пограничные случаи", en: "Edge cases" }, p: { ru: "Нет доступа к геопозиции, маршрут до клиники, запись дальше чем на 2 недели, поддержка.", en: "No location access, directions to the clinic, booking more than 2 weeks ahead, support." } },
             { tag: "", h: { ru: "Новые UI-виджеты", en: "New UI widgets" }, p: { ru: "Выбор врача в карусели, отзывы, карточка медцентра с маршрутом и звонком, метки клиник на карте, карточка врача с ценой, кешбэком и слотами, статусы записи — от «Ожидает подтверждения» до «Приём завершён».", en: "Doctor picker carousel, reviews, a clinic card with directions and call buttons, clinic pins on the map, a doctor card with price, cashback and slots, and booking statuses from “Awaiting confirmation” to “Visit completed”." },
-              media: [ { image: "media/idoctor-widgets.png", wide: true, plain: true, caption: { ru: "Новые виджеты IDoctor", en: "New IDoctor widgets" } } ] }
+              media: [ { image: "media/idoctor-widgets.webp", wide: true, plain: true, caption: { ru: "Новые виджеты IDoctor", en: "New IDoctor widgets" } } ] }
           ]
         },
         {
@@ -410,7 +410,7 @@ window.SITE = {
       status:   { ru: "Дизайн с нуля", en: "Designed from scratch" },
       tags:     { ru: ["EdTech", "Роли и согласование", "Бронирование"], en: ["EdTech", "Roles & approvals", "Booking"] },
       cover: {
-        image: { ru: "images/spaces.png", en: "images/spaces-en.png" },
+        image: { ru: "images/spaces.webp", en: "images/spaces-en.webp" },
         bg: "#e8704f", fg: "#2a0e05",
         big:  { ru: "Бронь", en: "Booked" },
         note: { ru: "аудитории и техника MNU", en: "rooms & gear at MNU" }
@@ -482,7 +482,7 @@ window.SITE = {
       status:   { ru: "Дизайн с нуля", en: "Designed from scratch" },
       tags:     { ru: ["Healthtech", "ИИ", "B2B"], en: ["Healthtech", "AI", "B2B"] },
       cover: {
-        image: { ru: "images/human-recovery.png", en: "images/human-recovery-en.png" },
+        image: { ru: "images/human-recovery.webp", en: "images/human-recovery-en.webp" },
         bg: "#cfe2f5", fg: "#0c2148",
         big:  { ru: "Восстановление", en: "Recovery" },
         note: { ru: "реабилитация с ИИ", en: "rehab with AI" }

@@ -13,7 +13,7 @@
 <title>Жанерке Закенова</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600&family=Oswald:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
   /* Layout: one centered column (~880px). Home = intro + big cover cards with meta row under each;
      case = article view; about = profile view. Dark single-theme, covers carry each project's colour. */
@@ -251,7 +251,7 @@
   <footer id="footer"></footer>
 </div>
 
-<script src="content.js?v=1796286670"></script>
+<script src="content.js?v=1796286802"></script>
 <script>
 (function () {
   var S = window.SITE;
@@ -279,18 +279,18 @@
     return '<span class="' + (cls || 'logo') + '" style="background:' + esc(c.logo.bg) + ';color:' + esc(c.logo.fg) + '">' + esc(c.logo.text) + '</span>';
   }
 
-  function cover(c) {
+  function cover(c, eager) {
     var cv = c.cover || {};
     var img = t(cv.image);
-    if (img) return '<div class="cover" style="background:' + esc(cv.bg || '#1f1f22') + '"><img src="' + esc(img) + '" alt="' + esc(t(c.title)) + '"></div>';
+    if (img) return '<div class="cover" style="background:' + esc(cv.bg || '#1f1f22') + '"><img src="' + esc(img) + '" alt="' + esc(t(c.title)) + '" width="920" height="540" decoding="async"' + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + '></div>';
     return '<div class="cover" style="background:' + esc(cv.bg) + ';color:' + esc(cv.fg) + '"><div class="cover-type">' +
       '<div class="cover-arrow">' + esc(c.company) + '</div>' +
       '<div class="cover-big">' + esc(t(cv.big)) + '</div>' +
       '<div class="cover-note">' + esc(t(cv.note)) + '</div></div></div>';
   }
 
-  function card(c) {
-    return '<a class="card" href="#' + esc(c.id) + '">' + cover(c) +
+  function card(c, eager) {
+    return '<a class="card" href="#' + esc(c.id) + '">' + cover(c, eager) +
       '<div class="meta-row"><div class="who">' + logo(c) + '<div class="who-text">' +
       '<div class="who-company">' + esc(c.company) + '</div>' +
       '<div class="who-sub">' + esc(t(c.role)) + ' · ' + esc(t(c.period)) + '</div>' +
@@ -326,7 +326,7 @@
       return '<div class="more-item"><small>' + esc(m.company) + '</small><b>' + esc(t(m.title)) + '</b><span>' + esc(t(m.text)) + '</span></div>';
     }).join('');
     return intro() +
-      '<section id="work-list"><h2 class="label">' + esc(t(S.ui.solved)) + '</h2><div class="cases">' + S.cases.map(function (c) { return '<div class="stack-item">' + card(c) + '</div>'; }).join('') + '</div></section>' +
+      '<section id="work-list"><h2 class="label">' + esc(t(S.ui.solved)) + '</h2><div class="cases">' + S.cases.map(function (c, i) { return '<div class="stack-item">' + card(c, i === 0) + '</div>'; }).join('') + '</div></section>' +
       (more ? '<section><h2 class="label">' + esc(t(S.ui.more)) + '</h2><div class="more">' + more + '</div></section>' : '');
   }
 
@@ -337,7 +337,7 @@
     var fg = m.plain ? 'var(--muted)' : (m.fg || (m.wide ? '#3a3a40' : 'var(--fg)'));
     return '<figure class="' + cls + '" style="background:' + esc(bg) + ';color:' + esc(fg) + '">' +
       (m.video
-        ? '<video src="' + esc(m.video) + '"' + (m.poster ? ' poster="' + esc(m.poster) + '"' : '') + ' muted loop playsinline preload="metadata"' + (reduceMotion ? ' controls' : ' autoplay') + '></video>'
+        ? '<video src="' + esc(m.video) + '"' + (m.poster ? ' poster="' + esc(m.poster) + '"' : '') + ' muted loop playsinline preload="none"' + (reduceMotion ? ' controls' : ' class="lazy-video"') + '></video>'
         : '<a href="' + esc(m.image) + '" target="_blank" rel="noopener" title="' + esc(lang === 'en' ? 'Open full size' : 'Открыть в полном размере') + '"><img src="' + esc(m.image) + '" alt="' + esc(t(m.caption)) + '" loading="lazy"></a>') +
       (m.caption ? '<figcaption>' + esc(t(m.caption)) + '</figcaption>' : '') + '</figure>';
   }
@@ -372,7 +372,7 @@
     var gallery = (c.gallery || []).length ? '<div class="gallery">' + c.gallery.map(function (g) { return '<img src="' + esc(g) + '" alt="" loading="lazy">'; }).join('') + '</div>' : '';
     return '<a class="back" href="#work">' + ICON.arrow + esc(t(S.ui.back)) + '</a>' +
       '<header class="case-head chapter" id="ch-0">' + logo(c) + '<h1>' + esc(t(c.title)) + '</h1><p class="lead">' + esc(t(c.lead)) + '</p><dl class="facts">' + facts + '</dl></header>' +
-      metrics + '<div class="case-cover">' + cover(c) + '</div>' +
+      metrics + '<div class="case-cover">' + cover(c, true) + '</div>' +
       toc + '<article class="case-body">' + body + '</article>' + gallery +
       '<section class="next"><h2 class="label">' + esc(t(S.ui.next)) + '</h2>' + card(nx) + '</section>';
   }
@@ -432,7 +432,22 @@
         if (el) el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
       });
     });
-    stackFx(); tocFx(); countUp();
+    stackFx(); tocFx(); countUp(); lazyVideos();
+  }
+
+  /* Videos download and play only when scrolled into view, and pause off-screen */
+  function lazyVideos() {
+    var vids = document.querySelectorAll('video.lazy-video');
+    if (!vids.length) return;
+    if (!('IntersectionObserver' in window)) { vids.forEach(function (v) { v.preload = 'auto'; v.play().catch(function () {}); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var v = en.target;
+        if (en.isIntersecting) { v.preload = 'auto'; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        else if (!v.paused) v.pause();
+      });
+    }, { rootMargin: '200px 0px' });
+    vids.forEach(function (v) { io.observe(v); });
   }
 
   /* Metric numbers count up from zero when they come into view */
