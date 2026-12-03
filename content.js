@@ -203,7 +203,8 @@ window.SITE = {
             { h: { ru: "Цель", en: "Goal" }, p: { ru: "Больше пользователей проходят верификацию и не застревают на ошибках.", en: "More users complete verification and don’t get stuck on errors." } },
             { h: { ru: "Задача", en: "Task" }, p: { ru: "Пересобрать верификацию вокруг нескольких способов, понятных ошибок и запасных путей.", en: "Rebuild verification around several methods, clear errors and fallbacks." } },
             { h: { ru: "Ограничения", en: "Constraints" }, p: { ru: "Интеграции с банками и eGov, нерезиденты без счёта в казахстанском банке, iOS и Android.", en: "Bank and eGov integrations, non-residents without a Kazakh bank account, iOS and Android." } },
-            { h: { ru: "Аудитория", en: "Audience" }, p: { ru: "Пользователи naimi, включая нерезидентов РК.", en: "naimi users, including non-residents of Kazakhstan." } }
+            { h: { ru: "Аудитория", en: "Audience" }, p: { ru: "Пользователи naimi, включая нерезидентов РК.", en: "naimi users, including non-residents of Kazakhstan." } },
+            { h: { ru: "Моя роль", en: "My role" }, p: { ru: "Работала в паре с тимлидом: вместе проектировали сценарии, способы проверки и экраны ошибок.", en: "I worked in tandem with the team lead: together we designed the flows, verification methods and error screens." } }
           ]
         },
         {
@@ -214,7 +215,7 @@ window.SITE = {
           },
           cards: [
             { h: { ru: "Поддержка", en: "Support tickets" }, p: { ru: "Чаще всего писали, что не проходит фото документа, нет подходящего банка или ИИН и что закончились попытки.", en: "The most common issues: the document photo fails, no suitable bank or IIN, and running out of attempts." } },
-            { h: { ru: "Воронка", en: "Funnel" }, p: { ru: "Больше всего пользователей терялось на шагах с фото документа и селфи, а после ошибки многие не возвращались.", en: "Most users dropped off at the document photo and selfie steps, and many didn’t come back after an error." } },
+            { h: { ru: "Воронка", en: "Funnel" }, p: { ru: "Разобрала воронку верификации в Amplitude по шагам, чтобы понять, где пользователи останавливаются.", en: "I broke down the verification funnel in Amplitude step by step to see where users stop." } },
             { h: { ru: "Другие сервисы", en: "Other services" }, p: { ru: "Посмотрела банковские приложения, сервисы такси и доставки и маркетплейсы. У одних взяла выбор способа проверки, у других — подсказки к фото и понятные тексты ошибок.", en: "I looked at banking apps, ride-hailing and delivery services and marketplaces. From some I took the choice of verification method, from others the photo tips and clear error messages." } },
             { h: { ru: "Тест на коллегах", en: "Hallway test" }, p: { ru: "Проверяла, понятно ли, какой способ выбрать и что делать после ошибки.", en: "I checked whether it was clear which method to pick and what to do after an error." } }
           ]
@@ -285,7 +286,8 @@ window.SITE = {
             { h: { ru: "Цель", en: "Goal" }, p: { ru: "Привести в naimi пользователей Freedom SuperApp без установки отдельного приложения.", en: "Bring Freedom SuperApp users to naimi without a separate install." } },
             { h: { ru: "Задача", en: "Task" }, p: { ru: "Перенести путь клиента от поиска услуги до оплаты и оценки в мини-приложение.", en: "Move the client journey from finding a service to payment and rating into the mini app." } },
             { h: { ru: "Ограничения", en: "Constraints" }, p: { ru: "Рамки и паттерны Freedom SuperApp, меньше функций, чем в основном приложении naimi.", en: "Freedom SuperApp patterns and limits, fewer features than the main naimi app." } },
-            { h: { ru: "Аудитория", en: "Audience" }, p: { ru: "Пользователи Freedom SuperApp, которым нужна услуга.", en: "Freedom SuperApp users who need a service." } }
+            { h: { ru: "Аудитория", en: "Audience" }, p: { ru: "Пользователи Freedom SuperApp, которым нужна услуга.", en: "Freedom SuperApp users who need a service." } },
+            { h: { ru: "Моя роль", en: "My role" }, p: { ru: "Вела мини-приложение полностью сама: от разбора сценариев основного приложения до макетов всех разделов и новых UI-виджетов.", en: "I owned the mini app end to end, from reviewing the main app’s flows to the designs of every section and the new UI widgets." } }
           ]
         },
         {
