@@ -169,6 +169,9 @@
   .item > span { color: var(--muted); font-size: 15px; line-height: 1.5; }
   .brief > div:last-child:nth-child(odd), .hyp:last-child:nth-child(odd) { grid-column: 1 / -1; }
   @media (max-width: 680px) { .brief, .hyps { grid-template-columns: minmax(0, 1fr); } }
+  .media { margin: 24px 0 0; border-radius: 24px; padding: 36px 16px 22px; display: grid; justify-items: center; gap: 16px; }
+  .media video, .media img { width: min(300px, 100%); border-radius: 30px; display: block; box-shadow: 0 24px 48px -12px rgba(0, 0, 0, .35); background: #fff; }
+  .media figcaption { font-size: 14px; line-height: 1.45; text-align: center; max-width: 44ch; opacity: .85; }
   .gallery { display: grid; gap: 16px; padding-bottom: 56px; }
   .gallery img { width: 100%; border-radius: 20px; background: var(--surface); }
   .next { border-top: 1px solid var(--line); padding-block: 32px 80px; }
@@ -342,6 +345,14 @@
       if (s.items) inner += '<div class="items">' + s.items.map(function (it) {
         return '<div class="item"><div class="item-head"><b>' + esc(t(it.h)) + '</b>' + (it.tag ? '<span class="tag">' + esc(it.tag) + '</span>' : '') + '</div><span>' + esc(t(it.p)) + '</span></div>';
       }).join('') + '</div>';
+      if (s.media) inner += s.media.map(function (m) {
+        var motion = !reduceMotion;
+        return '<figure class="media" style="background:' + esc(m.bg || 'var(--surface)') + ';color:' + esc(m.fg || 'var(--fg)') + '">' +
+          (m.video
+            ? '<video src="' + esc(m.video) + '"' + (m.poster ? ' poster="' + esc(m.poster) + '"' : '') + ' muted loop playsinline preload="metadata"' + (motion ? ' autoplay' : ' controls') + '></video>'
+            : '<img src="' + esc(m.image) + '" alt="' + esc(t(m.caption)) + '" loading="lazy">') +
+          (m.caption ? '<figcaption>' + esc(t(m.caption)) + '</figcaption>' : '') + '</figure>';
+      }).join('');
       return '<section class="chapter" id="ch-' + (i + 1) + '"><h2>' + esc(t(s.h)) + '</h2>' + inner + '</section>';
     }).join('');
     var chapters = [S.ui.overview].concat((c.sections || []).map(function (s) { return s.h; }));

@@ -113,7 +113,7 @@ window.SITE = {
           cards: [
             { h: { ru: "Призы видны сразу", en: "Prizes up front" }, p: { ru: "Если не видно, что можно выиграть, крутить незачем. Призы нужно показать на первом экране.", en: "If people can’t see what they can win, there’s no reason to spin. Prizes belong on the first screen." } },
             { h: { ru: "Повод вернуться завтра", en: "A reason to come back" }, p: { ru: "Награда за ежедневный вход, которая растёт с каждым днём подряд, даёт причину открывать приложение без заказа.", en: "A daily login reward that grows with every day in a row gives people a reason to open the app without an order." } },
-            { h: { ru: "Игра связана с продуктом", en: "The game serves the product" }, p: { ru: "Прокруты стоит давать за действия, которые нужны маркетплейсу, а не только за вход.", en: "Spins should reward actions the marketplace needs, not just logging in." } },
+            { h: { ru: "Игра связана с продуктом", en: "The game serves the product" }, p: { ru: "Монеты стоит давать за действия, которые нужны маркетплейсу, а не только за вход.", en: "Coins should reward actions the marketplace needs, not just logging in." } },
             { h: { ru: "Правила с первого взгляда", en: "Rules at a glance" }, p: { ru: "Цена прокрута и способ получить монеты должны читаться без подсказок. Это проверяла на коллегах.", en: "The spin price and how to earn coins must be clear without hints. I checked this with colleagues." } }
           ]
         },
@@ -133,16 +133,20 @@ window.SITE = {
           h: { ru: "Гипотезы", en: "Hypotheses" },
           p: { ru: "Каждую гипотезу привязала к проблеме и метрике, по которой её можно проверить после релиза.", en: "Each hypothesis is tied to a problem and to a metric that can check it after release." },
           hyp: [
-            { id: "H1", h: { ru: "Прокруты за задания", en: "Spins for tasks" }, problem: { ru: "Специалисты редко запрашивают отзывы.", en: "Specialists rarely request reviews." }, check: { ru: "Доля специалистов, запросивших отзыв в первые сутки после встречи.", en: "Share of specialists requesting a review within 24 hours of a meeting." } },
+            { id: "H1", h: { ru: "Монеты за задания", en: "Coins for tasks" }, problem: { ru: "Специалисты редко запрашивают отзывы.", en: "Specialists rarely request reviews." }, check: { ru: "Доля специалистов, запросивших отзыв в первые сутки после встречи.", en: "Share of specialists requesting a review within 24 hours of a meeting." } },
             { id: "H2", h: { ru: "Призы на первом экране", en: "Prizes on the first screen" }, problem: { ru: "Непонятно, ради чего играть.", en: "It’s unclear why to play." }, check: { ru: "Доля открывших экран, которые сделали прокрут.", en: "Share of screen visitors who spin." } }
           ]
         },
         {
           h: { ru: "Решение", en: "Solution" },
+          media: [
+            { video: "media/naimikrut-demo.mp4", poster: "media/naimikrut-demo.jpg", bg: "#f3c54b", fg: "#1a1405",
+              caption: { ru: "Путь игрока: вход с главной, монеты за ежедневный вход, задания, прокрут и выигрыш.", en: "The player journey: entry from home, daily login coins, tasks, a spin and a win." } }
+          ],
           items: [
             { tag: "H2", h: { ru: "Экран «Крути и выигрывай призы»", en: "“Spin and win prizes” screen" }, p: { ru: "Призы, цена прокрута и кнопка — на одном экране. Точки входа ведут сюда из ключевых разделов приложения.", en: "Prizes, spin price and the button on one screen. Entry points lead here from key app sections." } },
             { tag: "", h: { ru: "Монеты за ежедневный вход", en: "Daily login coins" }, p: { ru: "Неделя с растущей наградой: от 5 монет в первый день до 35 в седьмой.", en: "A week of growing rewards: from 5 coins on day one to 35 on day seven." } },
-            { tag: "H1", h: { ru: "Список заданий", en: "Task list" }, p: { ru: "Задания за прокруты, включая запрос отзыва, и отдельное состояние, когда заданий мало.", en: "Tasks that earn spins, including asking for a review, plus a state for when few tasks are left." } },
+            { tag: "H1", h: { ru: "Список заданий", en: "Task list" }, p: { ru: "Задания приносят монеты: получить оценки 5.0, оплатить заказ через приложение, пройти верификацию. Чем ценнее действие для маркетплейса, тем больше монет — от 50 до 800. Прокрут стоит 5 монет.", en: "Tasks earn coins: get 5.0 ratings, pay for an order in the app, complete verification. The more valuable the action for the marketplace, the more coins, from 50 to 800. A spin costs 5 coins." } },
             { tag: "", h: { ru: "Выигрыш и его получение", en: "Winning and redeeming" }, p: { ru: "Экран выигрыша с промокодом, подтверждение получения приза, «Мои выигрыши» и розыгрыши месяца.", en: "A win screen with a promo code, prize confirmation, “My prizes” and monthly draws." } }
           ]
         },
