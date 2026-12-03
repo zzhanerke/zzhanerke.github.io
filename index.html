@@ -7,6 +7,15 @@
 <meta property="og:title" content="Жанерке Закенова — продуктовый дизайнер">
 <meta property="og:description" content="Портфолио: маркетплейсы, финтех, healthtech и edtech. RU / EN.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://zzhanerke.github.io/">
+<meta property="og:image" content="https://zzhanerke.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Жанерке Закенова — продуктовый дизайнер (UI/UX)">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zzhanerke.github.io/og.jpg">
 <meta name="theme-color" content="#0c0c0d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>img{max-width:100%}[hidden]{display:none!important}</style>
@@ -79,6 +88,11 @@
   .intro p { margin: 0; font-size: 18px; color: var(--muted); text-wrap: balance; }
   .intro strong { color: var(--fg); font-weight: 500; }
   .now { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .open-badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 6px 14px 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 500;
+    color: #c9f2d6; background: rgba(47, 178, 107, .12); border: 1px solid rgba(47, 178, 107, .32); }
+  .open-badge i { width: 8px; height: 8px; border-radius: 50%; background: #2fb26b; box-shadow: 0 0 0 4px rgba(47, 178, 107, .22); animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(47, 178, 107, .08); } }
+  @media (prefers-reduced-motion: reduce) { .open-badge i { animation: none; } }
   .now .chip-logo { width: 20px; height: 20px; border-radius: 6px; display: inline-grid; place-items: center; font-size: 11px; font-weight: 700; }
   .icons { display: flex; gap: 8px; margin-top: 22px; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
   .icon-btn { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: var(--surface-2); border: 0; cursor: pointer; text-decoration: none; transition: transform .15s; position: relative; }
@@ -276,12 +290,18 @@
   <div class="dock" id="dock" inert></div>
 </div>
 
-<script src="content.js?v=1796287564"></script>
+<script src="content.js?v=1796288285"></script>
 <script>
 (function () {
   var S = window.SITE;
-  var lang = 'ru';
-  try { var saved = localStorage.getItem('lang'); if (saved === 'ru' || saved === 'en') lang = saved; } catch (e) {}
+  /* Language: the visitor's saved choice, otherwise Russian for ru/kk browsers and English for everyone else */
+  var lang = 'ru', saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  if (saved === 'ru' || saved === 'en') lang = saved;
+  else {
+    var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'ru']).map(function (l) { return String(l).toLowerCase(); });
+    lang = langs.some(function (l) { return /^(ru|kk|be|uk|ky|uz|tg)/.test(l); }) ? 'ru' : 'en';
+  }
 
   function t(v) { if (v == null) return ''; if (typeof v === 'object' && !Array.isArray(v) && ('ru' in v || 'en' in v)) return v[lang] != null ? v[lang] : v.ru; return v; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -338,6 +358,7 @@
       '<p>' + esc(t(S.hello)) + ' <strong>' + esc(t(S.shortName)) + '</strong></p>' +
       '<p>' + esc(t(S.role)) + '</p>' +
       '<p class="now">' + esc(t(S.nowLabel)) + ' ' + nowLogo + ' <strong>' + esc(S.nowCompany) + '</strong> / ' + esc(t(S.nowWhat)) + '</p>' +
+      (S.ui.openToWork ? '<span class="open-badge"><i></i>' + esc(t(S.ui.openToWork)) + '</span>' : '') +
       iconsRow('copy-mail-icon') + '</section>';
   }
 
@@ -354,10 +375,10 @@
   /* Resume, LinkedIn, Telegram and e-mail buttons in the intro */
   function iconsRow(mailId) {
     return '<div class="icons">' +
-      '<a class="icon-btn" href="' + esc(t(S.resume)) + '" target="_blank" rel="noopener" aria-label="' + esc(t(S.ui.resume)) + '">' + ICON.doc + '<span class="tip">' + esc(t(S.ui.resume)) + '</span></a>' +
-      '<a class="icon-btn" href="' + esc(S.linkedin) + '" target="_blank" rel="noopener" aria-label="LinkedIn">' + ICON.li + '<span class="tip">LinkedIn</span></a>' +
       '<a class="icon-btn" href="' + esc(S.telegram) + '" target="_blank" rel="noopener" aria-label="Telegram">' + ICON.tg + '<span class="tip">Telegram</span></a>' +
+      '<a class="icon-btn" href="' + esc(S.linkedin) + '" target="_blank" rel="noopener" aria-label="LinkedIn">' + ICON.li + '<span class="tip">LinkedIn</span></a>' +
       '<button class="icon-btn" type="button" id="' + mailId + '" aria-label="' + esc(S.email) + '">' + ICON.mail + '<span class="tip">' + esc(S.email) + '</span></button>' +
+      '<a class="icon-btn" href="' + esc(t(S.resume)) + '" target="_blank" rel="noopener" aria-label="' + esc(t(S.ui.resume)) + '">' + ICON.doc + '<span class="tip">' + esc(t(S.ui.resume)) + '</span></a>' +
       '</div>';
   }
 
@@ -455,6 +476,7 @@
     var view = c ? 'case' : (h === 'about' ? 'about' : (h === 'work' ? 'work' : 'home'));
     document.documentElement.lang = lang;
     document.title = c ? t(c.title) + ' · ' + t(S.name) : t(S.name);
+    trackView();
     $('lang-ru').setAttribute('aria-pressed', lang === 'ru');
     $('lang-en').setAttribute('aria-pressed', lang === 'en');
     renderNav(view);
@@ -584,6 +606,26 @@
       var y = window.scrollY; render(); window.scrollTo(0, y);
     });
   });
+  /* Visit statistics (GoatCounter, no cookies): only on the public site, one view per page and case */
+  var gcReady = false, gcPending = false, gcLast = null;
+  function trackView() {
+    if (!gcReady) { gcPending = true; return; }
+    var path = location.pathname + location.hash;
+    if (path === gcLast) return;   /* a language switch is not a new view */
+    gcLast = path;
+    try { window.goatcounter.count({ path: path, title: document.title }); } catch (e) {}
+  }
+  (function loadStats() {
+    var host = location.hostname;
+    if (!S.goatcounter || !host || /claude|localhost|127\.0\.0\.1/.test(host)) return;
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://' + S.goatcounter + '.goatcounter.com/count');
+    s.setAttribute('data-goatcounter-settings', '{"no_onload": true}');
+    s.onload = function () { gcReady = !!(window.goatcounter && window.goatcounter.count); if (gcPending) trackView(); };
+    document.head.appendChild(s);
+  })();
+
   /* Lightbox: open case images on top of the page, close with ×, Esc or a click outside */
   var lb = document.createElement('div');
   lb.className = 'lightbox'; lb.hidden = true; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');

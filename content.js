@@ -33,6 +33,9 @@ window.SITE = {
   linkedin: "https://www.linkedin.com/in/zhanerke-zakenova/",
   resume: { ru: "resume/Zakenova_Zhanerke_CV_RU.pdf", en: "resume/Zakenova_Zhanerke_CV_EN.pdf" },
 
+  /* Статистика посещений: код сайта на goatcounter.com. Пусто — статистика выключена. */
+  goatcounter: "zzhanerke",
+
   /* ---------- Подписи интерфейса ---------- */
   ui: {
     navHome:   { ru: "Главная", en: "Home" },
@@ -52,6 +55,7 @@ window.SITE = {
     platform:  { ru: "Платформа", en: "Platform" },
     status:    { ru: "Статус", en: "Status" },
     resume:    { ru: "Резюме", en: "Resume" },
+    openToWork: { ru: "Открыта к предложениям", en: "Open to opportunities" },
     writeMe:   { ru: "Связаться со мной в Telegram", en: "Contact me on Telegram" },
     writeMeShort: { ru: "Написать в Telegram", en: "Telegram" },
     copy:      { ru: "Скопировать", en: "Copy" },
@@ -269,9 +273,7 @@ window.SITE = {
         ru: "Перенесла путь клиента naimi от поиска услуги до оплаты и оценки в мини-приложение Freedom SuperApp. 10 разделов готовы к разработке.",
         en: "I brought the naimi client journey, from finding a service to payment and rating, into a mini app in Freedom SuperApp. 10 sections are ready for development."
       },
-      metrics: [
-        { value: { ru: "10", en: "10" }, label: { ru: "разделов готовы к разработке", en: "sections ready for development" } }
-      ],
+      metrics: [],
       sections: [
         {
           h: { ru: "Контекст", en: "Context" },
