@@ -229,7 +229,16 @@
   .mail { display: inline-flex; gap: 10px; align-items: center; flex-wrap: wrap; user-select: all; }
   .copy { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; user-select: none; }
 
-  footer { border-top: 1px solid var(--line); color: var(--faint); font-size: 13px; padding-block: 24px 40px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  /* Floating contact dock: slides up from the bottom once the intro buttons scroll away */
+  .dock { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); z-index: 40;
+    transform: translate(-50%, calc(100% + 32px)); opacity: 0; pointer-events: none;
+    transition: transform .5s cubic-bezier(.2, .8, .2, 1), opacity .35s ease; }
+  .dock.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+  .dock .icons { margin-top: 0; box-shadow: 0 12px 32px rgba(0, 0, 0, .55); }
+  .dock .icon-btn .tip { top: auto; bottom: calc(100% + 10px); }
+  body.lb-open .dock { opacity: 0; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .dock { transition: opacity .2s ease; transform: translate(-50%, 0); } }
+  footer { border-top: 1px solid var(--line); color: var(--faint); font-size: 13px; padding-block: 24px 104px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
   /* ---------- Phone ---------- */
   @media (max-width: 680px) {
@@ -260,9 +269,10 @@
   </header>
   <main id="app"></main>
   <footer id="footer"></footer>
+  <div class="dock" id="dock" inert></div>
 </div>
 
-<script src="content.js?v=1796287003"></script>
+<script src="content.js?v=1796287283"></script>
 <script>
 (function () {
   var S = window.SITE;
@@ -324,12 +334,17 @@
       '<p>' + esc(t(S.hello)) + ' <strong>' + esc(t(S.shortName)) + '</strong></p>' +
       '<p>' + esc(t(S.role)) + '</p>' +
       '<p class="now">' + esc(t(S.nowLabel)) + ' ' + nowLogo + ' <strong>' + esc(S.nowCompany) + '</strong> / ' + esc(t(S.nowWhat)) + '</p>' +
-      '<div class="icons">' +
-        '<a class="icon-btn" href="' + esc(t(S.resume)) + '" target="_blank" rel="noopener" aria-label="' + esc(t(S.ui.resume)) + '">' + ICON.doc + '<span class="tip">' + esc(t(S.ui.resume)) + '</span></a>' +
-        '<a class="icon-btn" href="' + esc(S.linkedin) + '" target="_blank" rel="noopener" aria-label="LinkedIn">' + ICON.li + '<span class="tip">LinkedIn</span></a>' +
-        '<a class="icon-btn" href="' + esc(S.telegram) + '" target="_blank" rel="noopener" aria-label="Telegram">' + ICON.tg + '<span class="tip">Telegram</span></a>' +
-        '<button class="icon-btn" type="button" id="copy-mail-icon" aria-label="' + esc(S.email) + '">' + ICON.mail + '<span class="tip">' + esc(S.email) + '</span></button>' +
-      '</div></section>';
+      iconsRow('copy-mail-icon') + '</section>';
+  }
+
+  /* Resume, LinkedIn, Telegram and e-mail buttons: in the intro and in the floating bottom dock */
+  function iconsRow(mailId) {
+    return '<div class="icons">' +
+      '<a class="icon-btn" href="' + esc(t(S.resume)) + '" target="_blank" rel="noopener" aria-label="' + esc(t(S.ui.resume)) + '">' + ICON.doc + '<span class="tip">' + esc(t(S.ui.resume)) + '</span></a>' +
+      '<a class="icon-btn" href="' + esc(S.linkedin) + '" target="_blank" rel="noopener" aria-label="LinkedIn">' + ICON.li + '<span class="tip">LinkedIn</span></a>' +
+      '<a class="icon-btn" href="' + esc(S.telegram) + '" target="_blank" rel="noopener" aria-label="Telegram">' + ICON.tg + '<span class="tip">Telegram</span></a>' +
+      '<button class="icon-btn" type="button" id="' + mailId + '" aria-label="' + esc(S.email) + '">' + ICON.mail + '<span class="tip">' + esc(S.email) + '</span></button>' +
+      '</div>';
   }
 
   function viewHome() {
@@ -433,6 +448,8 @@
     $('footer').innerHTML = '<span>© ' + new Date().getFullYear() + ' ' + esc(t(S.name)) + '</span><span>' + esc(t(S.ui.footer)) + '</span>';
 
     var b1 = $('copy-mail-icon'); if (b1) b1.addEventListener('click', function () { copyMail(b1, b1.querySelector('.tip')); });
+    $('dock').innerHTML = iconsRow('dock-mail');
+    var b3 = $('dock-mail'); b3.addEventListener('click', function () { copyMail(b3, b3.querySelector('.tip')); });
     var b2 = $('copy-mail'); if (b2) b2.addEventListener('click', function () { copyMail(b2, b2); });
 
     if (view === 'work') { var w = $('work-list'); if (w) w.scrollIntoView(); }
@@ -443,7 +460,7 @@
         if (el) el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
       });
     });
-    stackFx(); tocFx(); countUp(); lazyVideos();
+    stackFx(); tocFx(); countUp(); lazyVideos(); dockFx();
   }
 
   /* Videos download and play only when scrolled into view, and pause off-screen */
@@ -533,7 +550,16 @@
       cardEl.style.filter = p ? 'brightness(' + (1 - 0.5 * p).toFixed(3) + ')' : '';
     }
   }
-  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { stackFx(); tocFx(); }); } }
+  function dockFx() {
+    var dock = $('dock'), ic = document.querySelector('#app .icons'), show;
+    if (ic) show = ic.getBoundingClientRect().bottom < 0;
+    else show = window.scrollY > 160;
+    if (show !== dock.classList.contains('show')) {
+      dock.classList.toggle('show', show);
+      if (show) dock.removeAttribute('inert'); else dock.setAttribute('inert', '');
+    }
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { stackFx(); tocFx(); dockFx(); }); } }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
 
