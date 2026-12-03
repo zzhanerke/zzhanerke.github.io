@@ -101,7 +101,7 @@ window.SITE = {
             { h: { ru: "Цель", en: "Goal" }, p: { ru: "Чаще возвращать пользователей в приложение и подталкивать к полезным действиям, например к запросу отзыва.", en: "Bring users back more often and nudge them toward useful actions, such as asking for a review." } },
             { h: { ru: "Задача", en: "Task" }, p: { ru: "Спроектировать игру: задания, монеты, прокруты, призы и их получение.", en: "Design a game: tasks, coins, spins, prizes and prize redemption." } },
             { h: { ru: "Аудитория", en: "Audience" }, p: { ru: "Пользователи приложения naimi — клиенты и специалисты.", en: "naimi app users, both clients and specialists." } },
-            { h: { ru: "Моя роль", en: "My role" }, p: { ru: "Механику придумывали вместе с PM. Я отвечала за сценарии и дизайн всех экранов игры.", en: "I shaped the mechanics together with the PM and owned the flows and design of every game screen." } }
+            { h: { ru: "Моя роль", en: "My role" }, p: { ru: "Механику придумывали вместе с PM, анимации выигрыша отрабатывала с разработчиками. Я отвечала за сценарии и дизайн всех экранов игры.", en: "I shaped the mechanics with the PM and worked out the win animations with developers. I owned the flows and design of every game screen." } }
           ]
         },
         {
@@ -147,7 +147,8 @@ window.SITE = {
             { tag: "H2", h: { ru: "Экран «Крути и выигрывай призы»", en: "“Spin and win prizes” screen" }, p: { ru: "Призы, цена прокрута и кнопка — на одном экране. Точки входа ведут сюда из ключевых разделов приложения.", en: "Prizes, spin price and the button on one screen. Entry points lead here from key app sections." } },
             { tag: "", h: { ru: "Монеты за ежедневный вход", en: "Daily login coins" }, p: { ru: "Неделя с растущей наградой: от 5 монет в первый день до 35 в седьмой.", en: "A week of growing rewards: from 5 coins on day one to 35 on day seven." } },
             { tag: "H1", h: { ru: "Список заданий", en: "Task list" }, p: { ru: "Задания приносят монеты: получить оценки 5.0, оплатить заказ через приложение, пройти верификацию. Чем ценнее действие для маркетплейса, тем больше монет — от 50 до 800. Прокрут стоит 5 монет.", en: "Tasks earn coins: get 5.0 ratings, pay for an order in the app, complete verification. The more valuable the action for the marketplace, the more coins, from 50 to 800. A spin costs 5 coins." } },
-            { tag: "", h: { ru: "Выигрыш и его получение", en: "Winning and redeeming" }, p: { ru: "Экран выигрыша с промокодом, подтверждение получения приза, «Мои выигрыши» и розыгрыши месяца.", en: "A win screen with a promo code, prize confirmation, “My prizes” and monthly draws." } }
+            { tag: "", h: { ru: "Выигрыш и его получение", en: "Winning and redeeming" }, p: { ru: "Экран выигрыша с промокодом, подтверждение получения приза, «Мои выигрыши» и розыгрыши месяца.", en: "A win screen with a promo code, prize confirmation, “My prizes” and monthly draws." } },
+            { tag: "", h: { ru: "Анимация выигрыша", en: "Win animation" }, p: { ru: "Вместе с разработчиками отработала несколько вариантов анимации выигрыша приза.", en: "Together with developers I worked through several variations of the prize-win animation." } }
           ]
         },
         {
@@ -302,7 +303,8 @@ window.SITE = {
             { tag: "", h: { ru: "Каталог и поиск", en: "Catalog and search" }, p: { ru: "Категории услуг и поиск по ним.", en: "Service categories and search." } },
             { tag: "", h: { ru: "Заявка и отклики", en: "Requests and responses" }, p: { ru: "Создание и управление заявкой, отклики и анкеты специалистов с рейтингом и ценой.", en: "Creating and managing requests, specialist responses and profiles with rating and price." } },
             { tag: "", h: { ru: "Оплата и оценка", en: "Payment and rating" }, p: { ru: "Оплата внутри супераппа и оценка исполнителя.", en: "Paying inside the super app and rating the specialist." } },
-            { tag: "", h: { ru: "Калькулятор, сторис, лояльность", en: "Calculator, stories, loyalty" }, p: { ru: "Расчёт стоимости услуги, сторис и программа лояльности.", en: "A service cost calculator, stories and a loyalty program." } }
+            { tag: "", h: { ru: "Калькулятор, сторис, лояльность", en: "Calculator, stories, loyalty" }, p: { ru: "Расчёт стоимости услуги, сторис и программа лояльности.", en: "A service cost calculator, stories and a loyalty program." } },
+            { tag: "", h: { ru: "Новые UI-виджеты", en: "New UI widgets" }, p: { ru: "Спроектировала новые UI-виджеты для мини-приложения в стиле Freedom SuperApp.", en: "I designed new UI widgets for the mini app in the Freedom SuperApp style." } }
           ]
         },
         {
@@ -381,7 +383,8 @@ window.SITE = {
             { tag: "", h: { ru: "Запись и оплата", en: "Booking and payment" }, p: { ru: "Выбор медцентра, даты и времени, оплата сразу или позже с кешбэком по Freedom Card.", en: "Choosing a clinic, date and time, paying now or later with Freedom Card cashback." } },
             { tag: "", h: { ru: "Управление записью", en: "Managing a booking" }, p: { ru: "Статусы, перенос и отмена, в том числе со стороны клиники.", en: "Statuses, rescheduling and cancellation, including by the clinic." } },
             { tag: "", h: { ru: "Отзывы, избранное, семья", en: "Reviews, favorites, family" }, p: { ru: "Отзывы и рейтинги, избранные врачи и семейный профиль.", en: "Reviews and ratings, favorite doctors and a family profile." } },
-            { tag: "", h: { ru: "Пограничные случаи", en: "Edge cases" }, p: { ru: "Нет доступа к геопозиции, маршрут до клиники, запись дальше чем на 2 недели, поддержка.", en: "No location access, directions to the clinic, booking more than 2 weeks ahead, support." } }
+            { tag: "", h: { ru: "Пограничные случаи", en: "Edge cases" }, p: { ru: "Нет доступа к геопозиции, маршрут до клиники, запись дальше чем на 2 недели, поддержка.", en: "No location access, directions to the clinic, booking more than 2 weeks ahead, support." } },
+            { tag: "", h: { ru: "Новые UI-виджеты", en: "New UI widgets" }, p: { ru: "Спроектировала новые UI-виджеты для сервиса и проработала их варианты.", en: "I designed new UI widgets for the service and worked through their variations." } }
           ]
         },
         {
