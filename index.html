@@ -245,7 +245,7 @@
   <footer id="footer"></footer>
 </div>
 
-<script src="content.js?v=1796284081"></script>
+<script src="content.js?v=1796284355"></script>
 <script>
 (function () {
   var S = window.SITE;
@@ -421,7 +421,45 @@
         if (el) el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
       });
     });
-    stackFx(); tocFx();
+    stackFx(); tocFx(); countUp();
+  }
+
+  /* Metric numbers count up from zero when they come into view */
+  function countUp() {
+    var els = document.querySelectorAll('.metric b');
+    if (!els.length || reduceMotion || !('IntersectionObserver' in window)) return;
+    function parse(tok) {
+      var dec, v, fmt;
+      if (lang === 'en') {
+        dec = tok.indexOf('.') >= 0 ? tok.split('.')[1].length : 0;
+        v = parseFloat(tok.replace(/,/g, ''));
+        fmt = function (n) { return n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }); };
+      } else {
+        dec = tok.indexOf(',') >= 0 ? tok.split(',')[1].length : 0;
+        v = parseFloat(tok.replace(',', '.'));
+        fmt = function (n) { return n.toFixed(dec).replace('.', ','); };
+      }
+      return { v: v, fmt: fmt };
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var el = en.target, full = el.textContent, m = full.match(/\d[\d.,]*\d|\d/);
+        if (!m) return;
+        var pre = full.slice(0, m.index), post = full.slice(m.index + m[0].length), num = parse(m[0]);
+        if (!isFinite(num.v)) return;
+        var start = null, dur = 1400;
+        function step(ts) {
+          if (start === null) start = ts;
+          var k = Math.min(1, (ts - start) / dur), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = k < 1 ? pre + num.fmt(num.v * e) + post : full;
+          if (k < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    els.forEach(function (el) { io.observe(el); });
   }
 
   /* Highlight the chapter currently on screen */
