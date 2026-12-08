@@ -360,7 +360,7 @@
   <div class="dock" id="dock" inert></div>
 </div>
 
-<script src="content.js?v=1796732786"></script>
+<script src="content.js?v=1796734838"></script>
 <script>
 (function () {
   var S = window.SITE;
@@ -878,7 +878,7 @@
       u = use('gradient'); gl.uniform2f(u.texelSize, vel.tx, vel.ty); gl.uniform1i(u.uPressure, prs.read.attach(0)); gl.uniform1i(u.uVelocity, vel.read.attach(1)); blit(vel.write); vel.swap();
       u = use('advect'); gl.uniform2f(u.texelSize, vel.tx, vel.ty); gl.uniform1i(u.uVelocity, vel.read.attach(0)); gl.uniform1i(u.uSource, vel.read.attach(0));
       gl.uniform1f(u.dt, dt); gl.uniform1f(u.dissipation, 1.6); blit(vel.write); vel.swap();
-      gl.uniform1i(u.uVelocity, vel.read.attach(0)); gl.uniform1i(u.uSource, dye.read.attach(1)); gl.uniform1f(u.dissipation, 5); blit(dye.write); dye.swap();   /* fades almost at once, within about half a second */
+      gl.uniform1i(u.uVelocity, vel.read.attach(0)); gl.uniform1i(u.uSource, dye.read.attach(1)); gl.uniform1f(u.dissipation, 1.6); blit(dye.write); dye.swap();   /* lingers for a moment, gone in about two seconds */
       u = use('diffuse'); gl.uniform2f(u.texelSize, dye.tx, dye.ty); gl.uniform1i(u.uSource, dye.read.attach(0)); gl.uniform1f(u.amount, 0.16); blit(dye.write);   /* even, airy spread */ dye.swap();
     }
     function draw() {
@@ -921,7 +921,7 @@
         var c = tint.map(function (t) { return (t + (1 - t) * k) * amt; });
         var j = (Math.random() - .5) * .8;   /* a little sideways wobble breaks the symmetric curl pair */
         splat(ptr.x, ptr.y, (dx - dy * j) * 600, (dy + dx * j) * 600, c);
-        ptr.px = ptr.x; ptr.py = ptr.y; ptr.moved = false; idleUntil = now + 1500;
+        ptr.px = ptr.x; ptr.py = ptr.y; ptr.moved = false; idleUntil = now + 3500;
       }
       step(dt); draw();
       if (now < idleUntil) raf = requestAnimationFrame(frame);
