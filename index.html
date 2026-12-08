@@ -299,10 +299,10 @@
   .exp-row span { color: var(--muted); }
   .exp-row time { color: var(--faint); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chips span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; font-size: 14px; }
+  .chips span { background: var(--surface); border-radius: 999px; padding: 8px 14px; font-size: 14px; }   /* tags, not buttons: no outline */
   .about p.plain { margin: 0; color: var(--text); }
   .chips-ai { margin-top: 14px; }
-  .chips-ai span { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; }   /* same inset left and right */
+  .chips-ai span { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; }   /* same inset left and right */
   .chips-ai img { width: 20px; height: 20px; border-radius: 6px; flex: none; }
   html.theme-light .chips-ai img.tile-light { outline: 1px solid #d9d9dc; outline-offset: -1px; }   /* light theme only: grey stroke so white tiles keep their shape on white chips */
   .contact-list { display: grid; gap: 10px; }
@@ -360,7 +360,7 @@
   <div class="dock" id="dock" inert></div>
 </div>
 
-<script src="content.js?v=1796732580"></script>
+<script src="content.js?v=1796732786"></script>
 <script>
 (function () {
   var S = window.SITE;
