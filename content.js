@@ -78,7 +78,7 @@ window.SITE = {
       tags:     { ru: ["Геймификация", "Вовлечённость", "Amplitude"], en: ["Gamification", "Engagement", "Amplitude"] },
       cover: {
         image: { ru: "images/naimikrut.webp", en: "images/naimikrut-en.webp" },
-        bg: "#f3c54b", fg: "#1a1405",
+        bg: "#f3c54c", fg: "#1a1405",
         big:  { ru: "Крутим", en: "Spin it" },
         note: { ru: "геймификация naimi", en: "naimi gamification" }
       },
@@ -179,7 +179,7 @@ window.SITE = {
       tags:     { ru: ["Финтех", "Доверие", "Сложная логика"], en: ["Fintech", "Trust", "Complex logic"] },
       cover: {
         image: { ru: "images/verification.webp", en: "images/verification-en.webp" },
-        bg: "#1d3a6e", fg: "#e9efff",
+        bg: "#1c3a6d", fg: "#e9efff",
         big:  { ru: "Это я", en: "It’s me" },
         note: { ru: "в 5 способах", en: "5 ways to verify" }
       },
@@ -262,7 +262,7 @@ window.SITE = {
       tags:     { ru: ["Мини-приложение", "Суперапп", "Маркетплейс"], en: ["Mini app", "Super app", "Marketplace"] },
       cover: {
         image: { ru: "images/miniapp.webp", en: "images/miniapp-en.webp" },
-        bg: "#14532d", fg: "#e7f8ee",
+        bg: "#1c1c1c", fg: "#e7f8ee",
         big:  { ru: "Внутри", en: "Inside" },
         note: { ru: "naimi в Freedom SuperApp", en: "naimi in Freedom SuperApp" }
       },
@@ -343,7 +343,7 @@ window.SITE = {
       tags:     { ru: ["Healthtech", "Суперапп", "Редизайн"], en: ["Healthtech", "Super app", "Redesign"] },
       cover: {
         image: { ru: "images/idoctor.webp", en: "images/idoctor-en.webp" },
-        bg: "#0f6b62", fg: "#e6fbf7",
+        bg: "#cee2f5", fg: "#e6fbf7",
         big:  { ru: "К врачу", en: "See a doctor" },
         note: { ru: "IDoctor в Freedom SuperApp", en: "IDoctor in Freedom SuperApp" }
       },
@@ -417,7 +417,7 @@ window.SITE = {
       tags:     { ru: ["EdTech", "Роли и согласование", "Бронирование"], en: ["EdTech", "Roles & approvals", "Booking"] },
       cover: {
         image: { ru: "images/spaces.webp", en: "images/spaces-en.webp" },
-        bg: "#e8704f", fg: "#2a0e05",
+        bg: "#1c1c1c", fg: "#2a0e05",
         big:  { ru: "Бронь", en: "Booked" },
         note: { ru: "аудитории и техника MNU", en: "rooms & gear at MNU" }
       },
@@ -489,7 +489,7 @@ window.SITE = {
       tags:     { ru: ["Healthtech", "ИИ", "B2B"], en: ["Healthtech", "AI", "B2B"] },
       cover: {
         image: { ru: "images/human-recovery.webp", en: "images/human-recovery-en.webp" },
-        bg: "#cfe2f5", fg: "#0c2148",
+        bg: "#1c1c1c", fg: "#0c2148",
         big:  { ru: "Восстановление", en: "Recovery" },
         note: { ru: "реабилитация с ИИ", en: "rehab with AI" }
       },
