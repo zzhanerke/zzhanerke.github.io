@@ -591,6 +591,12 @@ window.SITE = {
       ru: ["Мобильный дизайн iOS/Android", "Веб-интерфейсы", "Прототипирование", "Информационная архитектура", "Дизайн-системы", "A/B-тесты", "Amplitude", "Юзабилити-тестирование", "Figma"],
       en: ["iOS/Android mobile design", "Web interfaces", "Prototyping", "Information architecture", "Design systems", "A/B testing", "Amplitude", "Usability testing", "Figma"]
     },
+    aiTitle: { ru: "ИИ в работе", en: "AI in my work" },
+    aiText: {
+      ru: "Использую ИИ-инструменты для анализа фидбека, генерации гипотез и UX-текстов, а также для быстрых прототипов. Генерирую с их помощью иллюстрации и картинки для интерфейсов и презентаций. Результат всегда проверяю критически: ИИ ускоряет работу, но решения принимаю на основе данных и тестов.",
+      en: "I use AI tools to analyse feedback, generate hypotheses and UX copy, and build quick prototypes. I also use them to create illustrations and images for interfaces and presentations. I always review the results critically: AI speeds up the work, but I make decisions based on data and testing."
+    },
+    aiTools: ["ChatGPT", "Claude", "Perplexity", "Figma AI", "Figma Make", "Lovable", "Midjourney", "Nano Banana", "Krea"],
     languagesTitle: { ru: "Языки", en: "Languages" },
     languages: { ru: "Казахский (родной) · Русский (C2) · Английский (B2)", en: "Kazakh (native) · Russian (C2) · English (B2)" },
     educationTitle: { ru: "Образование", en: "Education" },

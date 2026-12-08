@@ -301,6 +301,7 @@
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chips span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; font-size: 14px; }
   .about p.plain { margin: 0; color: var(--text); }
+  .chips-ai { margin-top: 14px; }
   .contact-list { display: grid; gap: 10px; }
   .contact-list a, .contact-list .mail { color: var(--fg); }
   .mail { display: inline-flex; gap: 10px; align-items: center; flex-wrap: wrap; user-select: all; }
@@ -356,7 +357,7 @@
   <div class="dock" id="dock" inert></div>
 </div>
 
-<script src="content.js?v=1796729838"></script>
+<script src="content.js?v=1796730641"></script>
 <script>
 (function () {
   var S = window.SITE;
@@ -538,6 +539,8 @@
       '<p class="about-lead">' + esc(t(a.text)) + '</p>' +
       '<div><h2>' + esc(t(a.experienceTitle)) + '</h2><div class="exp">' + exp + '</div></div>' +
       '<div><h2>' + esc(t(a.skillsTitle)) + '</h2><div class="chips">' + t(a.skills).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div></div>' +
+      (a.aiTitle ? '<div><h2>' + esc(t(a.aiTitle)) + '</h2><p class="plain">' + esc(t(a.aiText)) + '</p>' +
+        '<div class="chips chips-ai">' + (a.aiTools || []).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div></div>' : '') +
       '<div><h2>' + esc(t(a.languagesTitle)) + '</h2><p class="plain">' + esc(t(a.languages)) + '</p></div>' +
       '<div><h2>' + esc(t(a.educationTitle)) + '</h2><p class="plain">' + esc(t(a.education)) + '</p></div>' +
       '<div><h2>' + esc(t(S.ui.contacts)) + '</h2><div class="contact-list">' +
