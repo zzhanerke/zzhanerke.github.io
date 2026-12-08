@@ -302,6 +302,9 @@
   .chips span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; font-size: 14px; }
   .about p.plain { margin: 0; color: var(--text); }
   .chips-ai { margin-top: 14px; }
+  .chips-ai span { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; }   /* same inset left and right */
+  .chips-ai img { width: 20px; height: 20px; border-radius: 6px; flex: none; }
+  html.theme-light .chips-ai img.tile-light { outline: 1px solid #d9d9dc; outline-offset: -1px; }   /* light theme only: grey stroke so white tiles keep their shape on white chips */
   .contact-list { display: grid; gap: 10px; }
   .contact-list a, .contact-list .mail { color: var(--fg); }
   .mail { display: inline-flex; gap: 10px; align-items: center; flex-wrap: wrap; user-select: all; }
@@ -357,7 +360,7 @@
   <div class="dock" id="dock" inert></div>
 </div>
 
-<script src="content.js?v=1796730641"></script>
+<script src="content.js?v=1796732580"></script>
 <script>
 (function () {
   var S = window.SITE;
@@ -540,7 +543,7 @@
       '<div><h2>' + esc(t(a.experienceTitle)) + '</h2><div class="exp">' + exp + '</div></div>' +
       '<div><h2>' + esc(t(a.skillsTitle)) + '</h2><div class="chips">' + t(a.skills).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div></div>' +
       (a.aiTitle ? '<div><h2>' + esc(t(a.aiTitle)) + '</h2><p class="plain">' + esc(t(a.aiText)) + '</p>' +
-        '<div class="chips chips-ai">' + (a.aiTools || []).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div></div>' : '') +
+        '<div class="chips chips-ai">' + (a.aiTools || []).map(function (x) { x = typeof x === 'string' ? { name: x } : x; return '<span>' + (x.icon ? '<img' + (x.light ? ' class="tile-light"' : '') + ' src="' + esc(x.icon) + '" alt="" width="20" height="20" loading="lazy">' : '') + esc(x.name) + '</span>'; }).join('') + '</div></div>' : '') +
       '<div><h2>' + esc(t(a.languagesTitle)) + '</h2><p class="plain">' + esc(t(a.languages)) + '</p></div>' +
       '<div><h2>' + esc(t(a.educationTitle)) + '</h2><p class="plain">' + esc(t(a.education)) + '</p></div>' +
       '<div><h2>' + esc(t(S.ui.contacts)) + '</h2><div class="contact-list">' +

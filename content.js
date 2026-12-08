@@ -596,7 +596,17 @@ window.SITE = {
       ru: "Использую ИИ-инструменты для анализа фидбека, генерации гипотез и UX-текстов, а также для быстрых прототипов. Генерирую с их помощью иллюстрации и картинки для интерфейсов и презентаций. Результат всегда проверяю критически: ИИ ускоряет работу, но решения принимаю на основе данных и тестов.",
       en: "I use AI tools to analyse feedback, generate hypotheses and UX copy, and build quick prototypes. I also use them to create illustrations and images for interfaces and presentations. I always review the results critically: AI speeds up the work, but I make decisions based on data and testing."
     },
-    aiTools: ["ChatGPT", "Claude", "Perplexity", "Figma AI", "Figma Make", "Lovable", "Midjourney", "Nano Banana", "Krea"],
+    aiTools: [
+      { name: "ChatGPT", icon: "images/ai/chatgpt.png" },
+      { name: "Claude", icon: "images/ai/claude.png" },
+      { name: "Perplexity", icon: "images/ai/perplexity.png", light: true },
+      { name: "Figma AI", icon: "images/ai/figma.png", light: true },
+      { name: "Figma Make", icon: "images/ai/figma.png", light: true },
+      { name: "Lovable", icon: "images/ai/lovable.png", light: true },
+      { name: "Midjourney", icon: "images/ai/midjourney.png", light: true },
+      { name: "Nano Banana", icon: "images/ai/gemini.png", light: true },
+      { name: "Krea", icon: "images/ai/krea.png" }
+    ],
     languagesTitle: { ru: "Языки", en: "Languages" },
     languages: { ru: "Казахский (родной) · Русский (C2) · Английский (B2)", en: "Kazakh (native) · Russian (C2) · English (B2)" },
     educationTitle: { ru: "Образование", en: "Education" },
